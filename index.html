@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>책장 사이의 대화 | 시즌 1 독서모임 멤버 모집</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FAF7F2',
+                            100: '#F3EDE2',
+                            200: '#E6DDD0',
+                        },
+                        forest: {
+                            700: '#385C4E',
+                            800: '#2C4A3E',
+                            900: '#1F352C',
+                        },
+                        terracotta: {
+                            500: '#BA6E4C',
+                            600: '#A65E3E',
+                            700: '#8C4D31',
+                        },
+                        ink: {
+                            800: '#2B2927',
+                            600: '#57534E',
+                            400: '#8C857E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2B2927;
+            word-break: keep-all;
+        }
+        .paper-texture {
+            background-image: radial-gradient(rgba(44, 74, 62, 0.045) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .book-spine-shadow {
+            box-shadow: inset 6px 0 12px rgba(0, 0, 0, 0.08), 0 12px 24px -8px rgba(44, 74, 62, 0.14);
+        }
+        .card-lift {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(44, 74, 62, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-600/20 selection:text-forest-900">
+
+    <!-- 상단 내비게이션 -->
+    <header class="sticky top-0 z-50 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-forest-800 text-cream-50 flex items-center justify-center shadow-xs group-hover:bg-terracotta-600 transition-colors">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                </div>
+                <span class="font-serif font-bold text-lg text-forest-900 tracking-tight">책장 사이의 대화</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-600">
+                <a href="#about" class="hover:text-forest-800 transition-colors">모임 소개</a>
+                <a href="#guide" class="hover:text-forest-800 transition-colors">진행 방식</a>
+                <a href="#books" class="hover:text-forest-800 transition-colors">선정 도서</a>
+                <a href="#apply" class="hover:text-forest-800 transition-colors">신청하기</a>
+            </nav>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="px-4 py-2 rounded-full bg-forest-800 hover:bg-forest-900 text-cream-50 text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-1.5">
+                <span>시즌 1 신청하기</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-terracotta-500"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 히어로 배너 (Hero Section) -->
+        <section class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 border-b border-cream-200 paper-texture overflow-hidden">
+            <!-- 배경 은은한 서재 빛 포인트 -->
+            <div class="absolute -top-24 right-1/4 w-96 h-96 bg-terracotta-600/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-1/4 w-96 h-96 bg-forest-800/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center relative">
+                <!-- 모집 일정 배지 -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-cream-200 shadow-2xs mb-7">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-600 animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-semibold text-forest-800">SEASON 01 멤버 모집 중</span>
+                    <span class="text-cream-200">|</span>
+                    <span class="text-xs sm:text-sm text-ink-600">정원 10명 내외 · 선착순 인터뷰 후 확정</span>
+                </div>
+
+                <!-- 감성 메인 타이틀 -->
+                <h1 class="font-serif text-3xl sm:text-5xl md:text-[3.25rem] font-bold text-forest-900 leading-[1.3] tracking-tight mb-6">
+                    책장을 덮은 뒤 비로소 시작되는<br>
+                    우리들의 다정한 사유,<br>
+                    <span class="text-terracotta-600 relative inline-block mt-1">
+                        「책장 사이의 대화」
+                        <span class="absolute bottom-1 left-0 w-full h-2 bg-terracotta-600/15 -z-10 rounded-sm"></span>
+                    </span>
+                </h1>
+
+                <!-- 핵심 소개 문구 -->
+                <p class="text-base sm:text-lg text-ink-600 leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+                    혼자 읽을 때는 스쳐 지나갔던 문장들이 타인의 시선을 만나 깊어지는 순간을 경험해 보세요.
+                    정답을 내리는 토론이 아닌, 각자의 삶을 비추는 질문과 공감을 나누는 아늑한 토요일의 서재로 초대합니다.
+                </p>
+
+                <!-- CTA 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-xl bg-forest-800 hover:bg-forest-900 text-cream-50 font-semibold text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="pen-line" class="w-4 h-4 text-terracotta-500"></i>
+                        <span>구글폼으로 신청하기</span>
+                        <i data-lucide="external-link" class="w-4 h-4 text-cream-200/80"></i>
+                    </a>
+                    <a href="#guide" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white hover:bg-cream-100 text-forest-900 border border-cream-200 font-medium text-base transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="book-open-check" class="w-4 h-4 text-forest-700"></i>
+                        <span>모임 안내 보기</span>
+                    </a>
+                </div>
+
+                <!-- 하단 요약 지표 -->
+                <div class="mt-14 pt-8 border-t border-cream-200/80 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
+                    <div>
+                        <span class="block text-xs text-ink-400 mb-1">진행 주기</span>
+                        <span class="font-serif font-bold text-forest-900 text-sm sm:text-base">월 1회 정기 모임</span>
+                    </div>
+                    <div class="border-x border-cream-200">
+                        <span class="block text-xs text-ink-400 mb-1">모임 정원</span>
+                        <span class="font-serif font-bold text-forest-900 text-sm sm:text-base">소규모 정원제</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-ink-400 mb-1">대화 방식</span>
+                        <span class="font-serif font-bold text-terracotta-600 text-sm sm:text-base">완독 중심 깊이 있는 대화</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 모임 소개 & 특징 (About & Features) -->
+        <section id="about" class="py-20 sm:py-24 border-b border-cream-200 bg-white">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">About Our Book Club</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+                        우리가 책을 읽고 대화하는 방식
+                    </h2>
+                    <p class="text-ink-600 mt-3 text-sm sm:text-base leading-relaxed">
+                        책을 많이 읽어야 한다는 부담감은 잠시 내려두셔도 좋습니다. 한 권의 책을 천천히 곱씹으며 내 생각을 언어로 정리하는 즐거움에 집중합니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- 특징 1 -->
+                    <div class="p-7 rounded-2xl bg-cream-50 border border-cream-200 card-lift">
+                        <div class="w-12 h-12 rounded-xl bg-forest-800 text-cream-50 flex items-center justify-center mb-6">
+                            <i data-lucide="feather" class="w-5 h-5 text-terracotta-500"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">부담 없는 깊이</h3>
+                        <p class="text-sm text-ink-600 leading-relaxed">
+                            한 달에 한 권, 충분히 사유할 수 있는 넉넉한 호흡으로 읽습니다. 전문적인 비평 지식 없이도 <strong class="text-forest-900 font-semibold">책 속 한 문장과 나의 경험</strong>을 연결하며 자연스럽게 깊은 대화로 나아갑니다.
+                        </p>
+                    </div>
+
+                    <!-- 특징 2 -->
+                    <div class="p-7 rounded-2xl bg-cream-50 border border-cream-200 card-lift">
+                        <div class="w-12 h-12 rounded-xl bg-forest-800 text-cream-50 flex items-center justify-center mb-6">
+                            <i data-lucide="message-circle-heart" class="w-5 h-5 text-terracotta-500"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">안전한 대화의 온도</h3>
+                        <p class="text-sm text-ink-600 leading-relaxed">
+                            누군가를 평가하거나 정답을 강요하지 않습니다. 각자 밑줄 그은 문장과 <strong class="text-forest-900 font-semibold">직접 준비한 1개의 질문</strong>을 나누며 서로의 다름을 따뜻하게 환대하는 안전한 대화를 지향합니다.
+                        </p>
+                    </div>
+
+                    <!-- 특징 3 -->
+                    <div class="p-7 rounded-2xl bg-cream-50 border border-cream-200 card-lift">
+                        <div class="w-12 h-12 rounded-xl bg-forest-800 text-cream-50 flex items-center justify-center mb-6">
+                            <i data-lucide="calendar-heart" class="w-5 h-5 text-terracotta-500"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">꾸준한 독서 루틴</h3>
+                        <p class="text-sm text-ink-600 leading-relaxed">
+                            혼자라면 미루기 쉬운 완독의 약속을 함께 지킵니다. <strong class="text-forest-900 font-semibold">소설, 인문·사회, 에세이</strong>를 균형 있게 큐레이션하여 일상에 단단한 독서 습관을 선물합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 운영 안내 (Operation Guide) -->
+        <section id="guide" class="py-20 sm:py-24 border-b border-cream-200">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Operation Guide</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+                        시즌 1 운영 안내
+                    </h2>
+                    <p class="text-ink-600 mt-3 text-sm sm:text-base">
+                        쾌적하고 밀도 있는 대화를 위해 약속된 일정과 규칙으로 운영됩니다.
+                    </p>
+                </div>
+
+                <!-- 4개 카드형 그리드 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- 일정 -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-terracotta-600 bg-terracotta-600/10 px-2.5 py-1 rounded-md">일정</span>
+                                <i data-lucide="calendar" class="w-4 h-4 text-forest-800"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-forest-900 mb-2">격주 토요일 진행</h3>
+                            <p class="text-sm text-ink-600 leading-relaxed">
+                                • <strong>오전반:</strong> 10:30 ~ 12:30<br>
+                                • <strong>오후반:</strong> 14:30 ~ 16:30<br>
+                                <span class="text-xs text-ink-400 mt-1 block">* 3개월간 총 6회 정기 모임</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 장소 -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-terracotta-600 bg-terracotta-600/10 px-2.5 py-1 rounded-md">장소</span>
+                                <i data-lucide="map-pin" class="w-4 h-4 text-forest-800"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-forest-900 mb-2">아늑한 독립 서재 공간</h3>
+                            <p class="text-sm text-ink-600 leading-relaxed">
+                                조용히 대화에 집중할 수 있는 <strong>프라이빗 스터디룸 및 북카페</strong>에서 진행됩니다.<br>
+                                <span class="text-xs text-ink-400 mt-1 block">* 상세 위치는 합격 멤버에게 개별 안내</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 회비 -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-terracotta-600 bg-terracotta-600/10 px-2.5 py-1 rounded-md">회비</span>
+                                <i data-lucide="wallet" class="w-4 h-4 text-forest-800"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-forest-900 mb-2">시즌권 60,000원</h3>
+                            <p class="text-sm text-ink-600 leading-relaxed">
+                                6회 전체 공간 대관료, 웰컴 티·다과 및 발제 노트 제작비 포함.<br>
+                                <span class="text-xs text-ink-400 mt-1 block">* 도서는 개별 지참 (전자책 가능)</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 진행 순서 -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-terracotta-600 bg-terracotta-600/10 px-2.5 py-1 rounded-md">진행 순서</span>
+                                <i data-lucide="list-ordered" class="w-4 h-4 text-forest-800"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-forest-900 mb-2">120분의 밀도 있는 흐름</h3>
+                            <ol class="text-xs text-ink-600 space-y-1.5 leading-relaxed">
+                                <li><strong class="text-forest-800">15분:</strong> 근황 체크인 & 첫인상 나누기</li>
+                                <li><strong class="text-forest-800">35분:</strong> 각자 뽑은 '오늘의 문장' 낭독</li>
+                                <li><strong class="text-forest-800">55분:</strong> 발제 질문 기반 심화 대화</li>
+                                <li><strong class="text-forest-800">15분:</strong> 소감 갈무리 & 다음 책 안내</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 함께 읽을 예정 도서 미리보기 (Book Curation Preview) -->
+        <section id="books" class="py-20 sm:py-24 border-b border-cream-200 bg-white">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Season 01 Curation</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+                            함께 읽을 예정 도서 미리보기
+                        </h2>
+                        <p class="text-ink-600 mt-2 text-sm sm:text-base">
+                            시즌 1 전반부에 함께 펼쳐볼 세 권의 책입니다. (나머지 3권은 멤버들의 투표로 선정됩니다)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 도서 1: 한국 현대소설 -->
+                    <article class="rounded-2xl bg-cream-50 border border-cream-200 p-6 flex flex-col justify-between card-lift">
+                        <div>
+                            <!-- 북커버 디자인 목업 -->
+                            <div class="w-full h-52 rounded-xl bg-forest-800 p-6 flex flex-col justify-between text-cream-50 book-spine-shadow mb-6 relative overflow-hidden">
+                                <div class="flex justify-between items-center text-[11px] tracking-widest uppercase text-cream-200/80">
+                                    <span>1회차 선정도서</span>
+                                    <span>한국 소설</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif text-xl font-bold leading-snug">작별하지 않는다</h4>
+                                    <p class="text-xs text-cream-200/90 mt-1">한강 저 · 문학동네</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-forest-800/10 text-forest-800 text-xs font-semibold">소설</span>
+                                <span class="text-xs text-ink-400">기억과 애도, 그리고 사랑의 무게</span>
+                            </div>
+                            <p class="text-sm text-ink-600 leading-relaxed mb-4">
+                                지극한 사랑과 기억의 연대를 따라가며, 우리가 잊지 말아야 할 역사와 인간의 존엄에 대해 조용하지만 깊은 질문을 던지는 작품입니다.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-cream-200">
+                            <p class="text-xs text-terracotta-700 font-medium">
+                                💬 함께 나눌 질문: “나에게 끝까지 놓지 않고 기억하고 싶은 존재는 무엇인가요?”
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 도서 2: 인문/철학 -->
+                    <article class="rounded-2xl bg-cream-50 border border-cream-200 p-6 flex flex-col justify-between card-lift">
+                        <div>
+                            <!-- 북커버 디자인 목업 -->
+                            <div class="w-full h-52 rounded-xl bg-terracotta-600 p-6 flex flex-col justify-between text-cream-50 book-spine-shadow mb-6 relative overflow-hidden">
+                                <div class="flex justify-between items-center text-[11px] tracking-widest uppercase text-cream-100/85">
+                                    <span>2회차 선정도서</span>
+                                    <span>인문 · 사회</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif text-xl font-bold leading-snug">다정한 것이 살아남는다</h4>
+                                    <p class="text-xs text-cream-100/90 mt-1">브라이언 헤어, 버네사 우즈 저</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-terracotta-600/15 text-terracotta-700 text-xs font-semibold">인문</span>
+                                <span class="text-xs text-ink-400">진화인류학이 밝혀낸 협력의 힘</span>
+                            </div>
+                            <p class="text-sm text-ink-600 leading-relaxed mb-4">
+                                적자생존의 냉혹한 경쟁이 아니라 타인과 연결되고 공감하는 ‘다정함’이야말로 인류를 번영하게 만든 가장 강력한 생존 전략임을 과학적으로 탐구합니다.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-cream-200">
+                            <p class="text-xs text-terracotta-700 font-medium">
+                                💬 함께 나눌 질문: “일상에서 나의 다정함이 좁아지는 순간은 언제이며, 어떻게 넓힐 수 있을까요?”
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 도서 3: 에세이 -->
+                    <article class="rounded-2xl bg-cream-50 border border-cream-200 p-6 flex flex-col justify-between card-lift">
+                        <div>
+                            <!-- 북커버 디자인 목업 -->
+                            <div class="w-full h-52 rounded-xl bg-[#3D4C53] p-6 flex flex-col justify-between text-cream-50 book-spine-shadow mb-6 relative overflow-hidden">
+                                <div class="flex justify-between items-center text-[11px] tracking-widest uppercase text-cream-200/80">
+                                    <span>3회차 선정도서</span>
+                                    <span>에세이</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif text-xl font-bold leading-snug">물고기는 존재하지 않는다</h4>
+                                    <p class="text-xs text-cream-200/90 mt-1">룰루 밀러 저 · 곰출판</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-xs font-semibold">논픽션 에세이</span>
+                                <span class="text-xs text-ink-400">혼돈 속에서 나만의 질서를 찾는 여정</span>
+                            </div>
+                            <p class="text-sm text-ink-600 leading-relaxed mb-4">
+                                집요한 분류학자의 생애를 쫓던 저자가 마주한 뜻밖의 진실과 해방감. 우리가 당연하게 믿어온 세상의 기준을 기분 좋게 뒤흔드는 매혹적인 이야기입니다.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-cream-200">
+                            <p class="text-xs text-terracotta-700 font-medium">
+                                💬 함께 나눌 질문: “내가 스스로에게 씌웠던 ‘분류표(선입견)’를 벗어던진 경험이 있나요?”
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 구글폼(Google Forms) 연동 지원 섹션 -->
+        <section id="apply" class="py-20 sm:py-28 paper-texture">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Join Season 01</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+                        시즌 1 멤버 지원하기
+                    </h2>
+                    <p class="text-ink-600 mt-3 text-sm sm:text-base leading-relaxed">
+                        아래 신청 버튼을 눌러 구글폼을 작성해 주시면, 운영진이 정성껏 읽어본 뒤 개별 연락을 드립니다.
+                    </p>
+                </div>
+
+                <!-- 메인 신청 액션 카드 -->
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-md p-7 sm:p-10 text-center mb-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta-600/10 text-terracotta-700 text-xs font-bold mb-4">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>구글폼 공식 신청서 연결 완료</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mb-3">
+                        「책장 사이의 대화」 시즌 1 멤버 모집 신청서
+                    </h3>
+                    <p class="text-sm text-ink-600 max-w-lg mx-auto leading-relaxed mb-7">
+                        모바일과 PC 어디서든 편리하게 작성하실 수 있습니다. 새 창에서 바로 구글폼을 열거나, 아래 임베드 영역을 펼쳐 페이지 내에서 즉시 작성해 보세요.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <!-- 크고 돋보이는 메인 구글폼 버튼 -->
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-8 py-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2.5">
+                            <i data-lucide="file-edit" class="w-5 h-5"></i>
+                            <span>구글폼으로 멤버 신청하기</span>
+                            <i data-lucide="external-link" class="w-4 h-4 opacity-90"></i>
+                        </a>
+
+                        <!-- 링크 복사 버튼 -->
+                        <button type="button"
+                                onclick="copyGoogleFormLink()"
+                                id="copy-link-btn"
+                                class="w-full sm:w-auto px-6 py-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-200 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4 text-forest-800"></i>
+                            <span>구글폼 링크 복사</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 페이지 내 구글폼 바로 작성하기(iframe 임베드) 영역 -->
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-md overflow-hidden">
+                    <!-- 카드 상단 바 -->
+                    <div class="px-6 py-4 bg-cream-100/80 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-forest-800"></span>
+                            <span class="font-serif font-bold text-sm sm:text-base text-forest-900">페이지 내에서 바로 신청서 작성하기</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button"
+                                    onclick="toggleEmbedForm()"
+                                    id="toggle-embed-btn"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-forest-800 hover:bg-forest-900 text-cream-50 text-xs font-semibold transition-colors">
+                                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                                <span>임베드 접기</span>
+                            </button>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-cream-50 text-forest-800 border border-cream-200 text-xs font-semibold transition-colors">
+                                <span>새 창으로 열기</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-terracotta-600"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 실제 구글폼 iframe 임베드 영역 -->
+                    <div id="form-embed-wrapper" class="relative w-full bg-cream-50/40">
+                        <iframe id="google-form-iframe"
+                                src="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?embedded=true"
+                                class="w-full h-[820px] border-0"
+                                loading="lazy"
+                                title="책장 사이의 대화 시즌 1 멤버 모집 신청서">
+                            구글폼을 불러오는 중입니다...
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-forest-900 text-cream-200 py-12 pb-24 sm:pb-12 border-t border-forest-800">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-terracotta-500"></i>
+                <span class="font-serif font-bold text-cream-50 text-base">책장 사이의 대화</span>
+                <span class="text-xs text-cream-200/60">· 시즌 1 독서모임</span>
+            </div>
+            <p class="text-xs text-cream-200/70 text-center sm:text-right">
+                비판보다는 공감을, 정답보다는 다정한 질문을 나눕니다.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 플로팅 신청 버튼 -->
+    <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-[#FAF7F2]/95 backdrop-blur-md border-t border-cream-200 px-4 py-3 shadow-lg">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full py-3.5 px-5 rounded-xl bg-forest-800 active:bg-forest-900 text-cream-50 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+            <i data-lucide="pen-line" class="w-4 h-4 text-terracotta-500"></i>
+            <span>구글폼으로 시즌 1 신청하기</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-cream-200/80"></i>
+        </a>
+    </div>
+
+    <!-- 스크립트 -->
+    <script>
+        // Lucide 아이콘 렌더링
+        lucide.createIcons();
+
+        const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeypZ9z7ma7BDKcPpHCV6UKBTmklrAWgoQJS4kLVvOi-cqZ8g/viewform?pli=1';
+
+        // 임베드 폼 접기/펼치기 토글
+        function toggleEmbedForm() {
+            const wrapper = document.getElementById('form-embed-wrapper');
+            const btn = document.getElementById('toggle-embed-btn');
+            const isHidden = wrapper.classList.toggle('hidden');
+
+            if (isHidden) {
+                btn.innerHTML = '<i data-lucide="chevron-down" class="w-3.5 h-3.5"></i><span>페이지 내 폼 펼치기</span>';
+            } else {
+                btn.innerHTML = '<i data-lucide="chevron-up" class="w-3.5 h-3.5"></i><span>임베드 접기</span>';
+            }
+            lucide.createIcons();
+        }
+
+        // 구글폼 링크 클립보드 복사 (iFrame 환경 호환)
+        function copyGoogleFormLink() {
+            const textarea = document.createElement('textarea');
+            textarea.value = GOOGLE_FORM_URL;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('copy-link-btn');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-forest-800"></i><span>구글폼 링크가 복사되었습니다!</span>';
+                lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    lucide.createIcons();
+                }, 2500);
+            } catch (err) {
+                console.error('복사 실패:', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    </script>
+</body>
+</html>
